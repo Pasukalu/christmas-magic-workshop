@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>圣诞魔法工坊 · North Window Studio</title><meta name="description" content="戴上耳机，听完雪村的五首原声。在极光下登上列车，领取你的纪念票。"><link rel="icon" href="cover.webp"><link rel="stylesheet" href="site.css">
+<header><a href="#home" class="brand">✧　圣诞魔法工坊</a><nav><a href="#home">原声集</a><a href="#village">游戏实景</a><a href="#ticket">领取车票 ↗</a></nav></header>
+<main id="home"><section class="hero"><article><div class="sleeve"><div id="disc"></div><img src="cover.webp" alt="戴着围巾的小鹿抱着来信，身旁的雪景球里亮着一棵圣诞树"></div>
+<div class="caption"><h1>圣诞魔法工坊 · 游戏原声集</h1><small>NORTH WINDOW STUDIO　✦　ORIGINAL SOUNDTRACK</small><p>等钟声响起，我们就坐上开往极光的列车。</p></div></article>
+<div class="player"><small class="between"><span id="status"></span><span>ALBUM　06:12</span></small><h2 id="song"></h2><div id="sub"></div>
+<div class="wave"><canvas width="1080" height="152" id="bars"></canvas><input type="range" id="seek" aria-label="播放进度" min="0" max="1000" value="0"></div>
+<div class="between times"><span id="elapsed">00:00</span><span id="total"></span></div>
+<div class="buttons"><button id="loop" aria-label="单曲循环" aria-pressed="false">↻</button><button id="prev" aria-label="上一首">⏮</button><button id="play" aria-label="播放">▶</button><button id="next" aria-label="下一首">⏭</button><button id="mute" aria-label="静音">♫</button></div>
+<div id="list"></div><audio id="audio" preload="metadata"></audio></div></section>
+<section id="village"><small>01　/　INSIDE THE SNOW GLOBE</small><h2>把一座雪村，放进你的房间</h2><p>《圣诞魔法工坊》是一款 PICO 混合现实游戏。你可以伸手喂小鹿，给一封信盖上手绘邮戳，或为雪村铺一圈铁轨。</p>
+<div class="gallery"><figure><img src="scene0.webp" alt="小鹿和圣诞树"><h3>铃铛的最后一封信</h3>替小鹿点亮邮路，送出一封心愿信。</figure><figure><img src="scene1.webp" alt="驾驶室前的松林"><h3>极光列车</h3>坐进驾驶室，听第一圈终点的钟声。</figure><figure><img src="scene2.webp" alt="雪村中的三枚彩铃"><h3>永恒的圣诞夜</h3>敲响三枚铃，让午夜钟重新唱歌。</figure></div></section>
+<section id="ticket"><small>02　/　AURORA EXPRESS</small><h2>一张留给你的车票</h2><p>写下乘客姓名，带走一张雪村站的纪念票。名字仅在本机使用。</p><form><input id="guest" aria-label="乘客姓名" placeholder="冬夜旅人" maxlength="12"><button>下载纪念票 ↓</button></form><canvas id="pass" width="1400" height="460"></canvas></section>
+<footer>© 2026 North Window Studio　 ·　<a href="https://github.com/Pasukalu/christmas-magic-workshop">GitHub ↗</a>　 ·　<a href="#home">回到唱片 ↑</a></footer></main>
+<script src="tracks.js"></script><script src="player.js"></script></html>
