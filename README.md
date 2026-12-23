@@ -2,7 +2,7 @@
 
 [进入官网，聆听五首游戏原声并领取纪念车票](https://pasukalu.github.io/christmas-magic-workshop/)
 
-North Window Studio 出品的 PICO 混合现实游戏。这个仓库公开网站和雪村逻辑，不含完整游戏工程。
+North Window Studio 出品的 PICO 混合现实游戏。本仓库提供官网和独立雪村模块。[完整游戏源码、构建指南与测试请访问 ChristmasMagicWorkshop-PICO](https://github.com/Pasukalu/ChristmasMagicWorkshop-PICO)。
 
 ## 网站
 在 docs 下运行支持 HTTP Range 的静态服务器，或直接部署 GitHub Pages。页面使用原生 HTML、CSS、JavaScript 和 Canvas。五首曲目共 06:12，在线版本为 256 kbps MP3。纪念票由浏览器本地绘制。
