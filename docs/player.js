@@ -23,6 +23,7 @@ function start(){a.play().catch(e=>{if(e.name!=='AbortError')$('sub').textConten
 function select(i,go=true){
  n=(i+tracks.length)%tracks.length
  a.src=n+'.mp3'
+ miniTitle.textContent=tracks[n][0]
  $('song').textContent=tracks[n][0];$('sub').textContent=tracks[n][1]
  $('total').textContent=clock(Math.round(tracks[n][2]))
  Array.from($('list').children).forEach((b,j)=>b.classList.toggle('active',n===j))
@@ -55,3 +56,32 @@ function ticket(){
 }
 cover.addEventListener('load',ticket);$('guest').oninput=ticket;ticket()
 document.querySelector('form').onsubmit=e=>{e.preventDefault();const link=document.createElement('a');link.download='极光列车纪念票.png';link.href=pass.toDataURL();link.click()}
+
+const movie=$('cinema'),video=movie.querySelector('video'),mini=$('mini')
+let resumeMusic=false,albumVisible=false,showMini=false
+function syncMini(){
+ mini.hidden=!showMini||albumVisible||movie.open
+ $('miniTitle').textContent=tracks[n][0]
+ $('miniPlay').textContent=a.paused?'▶':'Ⅱ'
+ $('miniPlay').ariaLabel=a.paused?'播放':'暂停'
+ $('listen').textContent=a.paused?'♫　试听原声':'Ⅱ　暂停原声'
+}
+new IntersectionObserver(([entry])=>{
+ albumVisible=entry.isIntersecting
+ syncMini()
+},{rootMargin:'0px 0px -90px 0px'}).observe(document.querySelector('.buttons'))
+a.addEventListener('play',()=>{showMini=true;syncMini()})
+a.addEventListener('pause',syncMini)
+a.addEventListener('timeupdate',()=>{$('progress').style.width=100*a.currentTime/(a.duration||tracks[n][2])+'%'})
+$('listen').onclick=$('miniPlay').onclick=$('play').onclick
+$('skip').onclick=$('next').onclick
+$('closeBar').onclick=()=>{showMini=false;a.pause();a.currentTime=0;syncMini()}
+$('watch').onclick=()=>{
+ resumeMusic=!a.paused;a.pause();movie.showModal();syncMini()
+ video.play().catch(()=>{})
+}
+$('exitMovie').onclick=()=>movie.close()
+movie.onclose=()=>{video.pause();syncMini();if(resumeMusic)start()}
+movie.onclick=e=>{if(e.target===movie)movie.close()}
+video.onended=()=>movie.close()
+
